@@ -12,6 +12,8 @@ import tools.vitruv.change.composite.MetamodelDescriptor;
 import tools.vitruv.change.correspondence.Correspondence;
 import tools.vitruv.change.correspondence.view.EditableCorrespondenceModelView;
 import tools.vitruv.change.interaction.UserInteractor;
+import tools.vitruv.change.oinfo.oisi.OISIRegister;
+import tools.vitruv.change.oinfo.propagation.OrthogonalInformationIntegratingChangePropagationSpecification;
 import tools.vitruv.change.propagation.ChangePropagationSpecification;
 import tools.vitruv.change.propagation.impl.AbstractChangePropagationSpecification;
 import tools.vitruv.change.utils.ResourceAccess;
@@ -29,9 +31,11 @@ import tools.vitruv.dsls.reactions.runtime.structure.CallHistoryHaving;
  * A {@link ChangePropagationSpecification} that executes {@link Reaction}s.
  */
 public abstract class AbstractReactionsChangePropagationSpecification
-    extends AbstractChangePropagationSpecification implements CallHistoryHaving {
+    extends AbstractChangePropagationSpecification implements OrthogonalInformationIntegratingChangePropagationSpecification, CallHistoryHaving {
   private static Logger logger = LogManager.getLogger(
       AbstractReactionsChangePropagationSpecification.class);
+
+  private OISIRegister oisiRegister;
 
   private String rootControlFlowID;
   private ReactionsChangePropagationActionContainer con;
@@ -68,6 +72,14 @@ public abstract class AbstractReactionsChangePropagationSpecification
       this.con.addAbsentActionGen(this.rootControlFlowID, cfGen);
     }
     this.setup();
+  }
+
+  public void setOISIRegister(OISIRegister oisiRegister) {
+    this.oisiRegister = oisiRegister;
+  }
+
+  public OISIRegister getOISIRegister() {
+    return this.oisiRegister;
   }
 
   public void setRootControlFlowID(String rootControlFlowID) {

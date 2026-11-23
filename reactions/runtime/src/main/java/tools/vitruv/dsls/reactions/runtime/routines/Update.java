@@ -1,6 +1,7 @@
 package tools.vitruv.dsls.reactions.runtime.routines;
 
 import java.util.List;
+import java.util.function.Function;
 
 import org.apache.logging.log4j.Logger;
 import org.eclipse.emf.common.util.URI;
@@ -10,6 +11,8 @@ import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.eclipse.xtext.xbase.lib.Extension;
 
 import lombok.val;
+import tools.vitruv.change.oinfo.query.OrthogonalInformationQuery;
+import tools.vitruv.change.oinfo.query.OrthogonalInformationQueryBuilder;
 import tools.vitruv.dsls.reactions.runtime.helper.PersistenceHelper;
 import tools.vitruv.dsls.reactions.runtime.reactions.AbstractReactionsChangePropagationSpecification;
 import tools.vitruv.dsls.reactions.runtime.state.ReactionExecutionState;
@@ -149,12 +152,16 @@ public class Update extends CorrespondenceRetriever {
      * blocks.
      */
 
+    protected AbstractReactionsChangePropagationSpecification getCPS() {
+        return ((AbstractReactionsChangePropagationSpecification) executionState.changePropagationObservable());
+    }
+
     protected RoutineDelegation delegateToRoutine() {
         return new RoutineDelegation();
     }
 
     protected RoutineDelegation delegateToRoutineViaCPS() {
-        return new RoutineDelegation().viaCPS(((AbstractReactionsChangePropagationSpecification) executionState.changePropagationObservable()));
+        return new RoutineDelegation().viaCPS(getCPS());
     }
 
     protected RoutineDelegation delegateToRoutineViaFacade(RoutinesFacade facade) {
@@ -178,5 +185,21 @@ public class Update extends CorrespondenceRetriever {
 
     protected <T> T getParam(AbstractRoutinesFacade facade, ChangePropagationParameter param) {
         return this.getCurrentRoutine(facade).getParam(param);
+    }
+
+    protected OrthogonalInformationQueryBuilder queryOISI() {
+        return new OrthogonalInformationQueryBuilder().newQuery();
+    }
+
+    protected OrthogonalInformationQuery submitQuery(OrthogonalInformationQuery query) {
+        return getCPS().getOISIRegister().forwardQueryToOISIs(query);
+    }
+
+    protected OrthogonalInformationQuery submitQuery(Function<OrthogonalInformationQueryBuilder, OrthogonalInformationQuery> queryBuild) {
+        return submitQuery(queryBuild.apply(queryOISI()));
+    }
+
+    protected Object getOrthInfo(Function<OrthogonalInformationQueryBuilder, OrthogonalInformationQuery> queryBuild) {
+        return submitQuery(queryBuild).getResult();
     }
 }

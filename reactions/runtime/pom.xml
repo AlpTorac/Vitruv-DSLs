@@ -61,6 +61,10 @@
       <groupId>tools.vitruv</groupId>
       <artifactId>tools.vitruv.change.utils</artifactId>
     </dependency>
+    <dependency>
+      <groupId>tools.vitruv</groupId>
+      <artifactId>tools.vitruv.change.oinfo</artifactId>
+    </dependency>
     <!-- external compile dependencies -->
     <dependency>
       <groupId>com.google.guava</groupId>
