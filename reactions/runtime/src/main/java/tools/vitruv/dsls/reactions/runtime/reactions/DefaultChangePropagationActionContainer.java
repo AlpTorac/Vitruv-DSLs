@@ -45,4 +45,11 @@ public class DefaultChangePropagationActionContainer implements ChangePropagatio
     public boolean hasAction(String actionID) {
         return this.idToGensMap.containsKey(actionID);
     }
+
+    @Override
+    public Map<String, ChangePropagationActionGenerator> clearAllGens() {
+        var allGens = getAllIdToGenMap();
+        this.idToGensMap.clear();
+        return allGens;
+    }
 }

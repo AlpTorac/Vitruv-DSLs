@@ -44,4 +44,5 @@ public interface ChangePropagationActionContainer {
         return replacedOverlaps;
     }
 
+    public Map<String, ChangePropagationActionGenerator> clearAllGens();
 }
