@@ -34,6 +34,13 @@ public abstract class AbstractReactionsChangePropagationSpecification
     extends AbstractChangePropagationSpecification implements OrthogonalInformationIntegratingChangePropagationSpecification, CallHistoryHaving {
   private static Logger logger = LogManager.getLogger(
       AbstractReactionsChangePropagationSpecification.class);
+  /**
+   * The string template for the default root control flow ID.
+   * 
+   * Needs to be formatted with a string parameter, currently
+   * the simple class name of the change propagation specification.
+   */
+  private static final String DEFAULT_ROOT_CF_ID_TEMPLATE = "%s-rootCF";
 
   private OISIRegister oisiRegister;
 
@@ -63,15 +70,19 @@ public abstract class AbstractReactionsChangePropagationSpecification
       String rootControlFlowID) {
     super(sourceMetamodelDescriptor, targetMetamodelDescriptor);
     this.con = new DefaultReactionsChangePropagationActionContainer();
-    if (rootControlFlowID != null) {
-      this.rootControlFlowID = rootControlFlowID;
-      // Assume that the root control flow will be added in this.setup()
+    if (rootControlFlowID == null) {
+        this.rootControlFlowID = String.format(DEFAULT_ROOT_CF_ID_TEMPLATE, this.getClass().getSimpleName());
     } else {
-      var cfGen = new ChangePropagationActionGenerator(DefaultControlFlow::new);
-      this.rootControlFlowID = ((DefaultControlFlow) cfGen.generateActionInstance()).getID();
-      this.con.addAbsentActionGen(this.rootControlFlowID, cfGen);
+        this.rootControlFlowID = rootControlFlowID;
     }
+    this.setupDefaultRootControlFlow(this.rootControlFlowID);
     this.setup();
+  }
+
+  protected void setupDefaultRootControlFlow(String rootCFID) {
+      var cfGen = new ReactionsChangePropagationActionGenerator(DefaultControlFlow::new)
+        .withBaseIDOverride(rootCFID);
+      this.con.addAbsentActionGen(rootCFID, cfGen);
   }
 
   public void setOISIRegister(OISIRegister oisiRegister) {
