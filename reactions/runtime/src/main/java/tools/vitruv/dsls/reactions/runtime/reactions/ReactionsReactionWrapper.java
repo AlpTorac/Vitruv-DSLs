@@ -52,6 +52,9 @@ public abstract class ReactionsReactionWrapper extends ReactionBase {
     public void execute(EChange<EObject> change, ReactionExecutionState executionState) {
         init();
         var re = reFunc.get();
+        if (re instanceof AbstractChangePropagationAction castedRe) {
+            castedRe.setCallHierarchyHaving(this);
+        }
         if (this.getWrappedReactionIDOverride() != null && re instanceof AbstractChangePropagationAction castedRe) {
             castedRe.setID(this.getWrappedReactionIDOverride());
         }
