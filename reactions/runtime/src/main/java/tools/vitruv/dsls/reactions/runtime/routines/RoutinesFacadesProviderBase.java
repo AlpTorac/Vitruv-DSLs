@@ -2,9 +2,7 @@ package tools.vitruv.dsls.reactions.runtime.routines;
 
 import tools.vitruv.dsls.reactions.runtime.state.ReactionExecutionState;
 
-public abstract class RoutinesFacadesProviderBase implements RoutinesFacadesProvider 
-// , Cloneable
-{
+public abstract class RoutinesFacadesProviderBase implements RoutinesFacadesProvider {
   private ReactionExecutionState executionState;
 
   /**
@@ -23,24 +21,4 @@ public abstract class RoutinesFacadesProviderBase implements RoutinesFacadesProv
   public void setExecutionState(ReactionExecutionState executionState) {
     this.executionState = executionState;
   }
-
-  // /**
-  //  * Creates a clone of this instance
-  //  * 
-  //  * @see java.lang.Object#clone()
-  //  */
-  // @Override
-  // public RoutinesFacadesProviderBase clone() {
-  //   try {
-  //     var clone = (RoutinesFacadesProviderBase) super.clone();
-  //     if (executionState != null) {
-  //       clone.executionState = new ReactionExecutionState(executionState.userInteractor(),
-  //           executionState.getCorrespondenceModel(), executionState.getResourceAccess(),
-  //           executionState.changePropagationObservable());
-  //     }
-  //     return clone;
-  //   } catch (CloneNotSupportedException e) {
-  //     throw new UnsupportedOperationException(e);
-  //   }
-  // }
 }
