@@ -119,17 +119,19 @@ public abstract class AbstractReactionsChangePropagationSpecification
 
   /**
    * Adds reaction to this specification.
-   *
-   * Marked as deprecated and kept for backwards compatibility purposes, since
-   * generated mir code requires
-   * this method. Use {@code getActionContainer().addReaction(...)} in the future.
+   * 
+   * <p> While this method retains its original behaviour from Vitruvius v4.0.0,
+   * the reactions added this way are intended to be changed during setup in
+   * cases, where the ID-based Reaction access is necessary: Instead of using
+   * the same reaction instance, the concrete ReactionsReactionWrapper will be
+   * used in that reaction's stead and each reaction call will result in a
+   * separate reaction instance.
    * 
    * @param reaction - {@link Reaction}
    */
-  @Deprecated
   protected void addReaction(Reaction reaction) {
     this.con.addAbsentActionGen(((AbstractReaction) reaction).getID(),
-        new ReactionsChangePropagationActionGenerator(() -> ((AbstractReaction) reaction).clone()));
+        new ReactionsChangePropagationActionGenerator(() -> ((AbstractReaction) reaction)));
   }
 
   /**

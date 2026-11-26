@@ -12,7 +12,7 @@ import tools.vitruv.dsls.reactions.runtime.state.ReactionExecutionState;
  * current execution's state to that facade such that it gets
  * propagated through all routines and their used facades.
  */
-public abstract class AbstractReaction extends ReactionBase implements Cloneable {
+public abstract class AbstractReaction extends ReactionBase {
   private Function<ReactionExecutionState, RoutinesFacade> routinesFacadeGenerator;
 
   /**
@@ -46,22 +46,6 @@ public abstract class AbstractReaction extends ReactionBase implements Cloneable
    */
   protected abstract void executeReaction(EChange<EObject> change,
       ReactionExecutionState executionState, RoutinesFacade routinesFacade);
-
-  /**
-   * Creates a clone of this instance. The clone will not share any fields of this
-   * instance, since the clone is meant to represent an independent call to this
-   * Reaction.
-   * 
-   * @see java.lang.Object#clone()
-   */
-  @Override
-  public AbstractReaction clone() {
-    try {
-      return (AbstractReaction) super.clone();
-    } catch (CloneNotSupportedException e) {
-      throw new IllegalStateException(e);
-    }
-  }
 
   public Function<ReactionExecutionState, RoutinesFacade> getRoutinesFacadeGenerator() {
     return routinesFacadeGenerator;

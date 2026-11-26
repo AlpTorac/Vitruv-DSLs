@@ -15,7 +15,7 @@ import tools.vitruv.dsls.reactions.runtime.structure.CallHierarchyHaving;
 /**
  * AbstractRoutine provides a base implementation of a {@link Routine}.
  */
-public abstract class AbstractRoutine extends RoutineBase implements Cloneable {
+public abstract class AbstractRoutine extends RoutineBase {
   private AbstractRoutinesFacade routinesFacade;
 
   /**
@@ -66,18 +66,6 @@ public abstract class AbstractRoutine extends RoutineBase implements Cloneable {
    * @throws IOException should saving the modified models fail
    */
   protected abstract boolean executeRoutine() throws IOException;
-
-  /**
-   * Creates a clone of this instance. The clone will not share any fields of this
-   * instance, since the clone is meant to represent an independent call to this
-   * Routine.
-   * 
-   * @see java.lang.Object#clone()
-   */
-  @Override
-  protected Object clone() throws CloneNotSupportedException {
-    return super.clone();
-  }
 
   /*
    * The inner classes below and the method overrides therein are required by
