@@ -60,7 +60,7 @@ public class CombinedChangePropagationSpecification extends AbstractReactionsCha
      * 
      * This getter provides a way to keep the value of cpss non-null.
      */
-    protected List<AbstractReactionsChangePropagationSpecification> getCPSs() {
+    public List<AbstractReactionsChangePropagationSpecification> getCPSs() {
         if (this.cpss == null) {
             this.cpss = List.of();
         }
