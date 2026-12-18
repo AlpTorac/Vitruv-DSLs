@@ -85,7 +85,7 @@ public class ChangePropagatingTestViewBasedTestModel<T extends EObject>
     resources.forEach(testView::stopRecordingChanges);
     Iterable<PropagatedChange> changes = testView.propagate();
     FluentIterable.from(changes)
-        .transformAndConcat(change -> change.getConsequentialChanges().getAffectedEObjects())
+        .transformAndConcat(change -> change.getConsequentialChanges().getAffectedElements())
         .filter(otherTestModelToUpdate.getRootElementType())
         .forEach(
             object -> {
